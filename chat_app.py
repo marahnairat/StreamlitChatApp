@@ -42,35 +42,97 @@ def generate_mock_response(user_input):
     user_input = user_input.lower()
 
     greetings = ["hi", "hello", "hey"]
-    if any(word in user_input for word in greetings):
+    # Greetings
+    if any(word in user_input for word in ["hello", "hi", "hey"]):
         return random.choice([
-            "Hello there 👋",
-            "Hey! How can I help you today?",
-            "Hi! Nice to chat with you."
+            "Hello there!",
+            "Hi! Nice to meet you.",
+            "Hey! How can I help you today?"
         ])
 
-    if "your name" in user_input:
-        return "I'm a locally simulated chat assistant built with Streamlit."
+    # About the app
+    if "who are you" in user_input or "your name" in user_input:
+        return random.choice([
+            "I am a mock AI assistant built with Streamlit.",
+            "I'm a locally simulated chat assistant.",
+            "I respond using Python logic without any external AI."
+        ])
 
+    # Python
     if "python" in user_input:
-        return "Python is great for building web apps, automation, AI, and much more."
+        return random.choice([
+            "Python is widely used in web development, AI, and automation.",
+            "Python is beginner-friendly and very powerful.",
+            "This project itself is built entirely with Python."
+        ])
 
+    # Streamlit
     if "streamlit" in user_input:
-        return "Streamlit makes it easy to build interactive web applications using pure Python."
+        return random.choice([
+            "Streamlit is a framework for building data apps using Python.",
+            "Streamlit makes UI development simple and fast.",
+            "This chat interface is created using Streamlit chat components."
+        ])
 
-    if "bye" in user_input:
-        return "Goodbye 👋 Have a great day!"
+    # Weather
+    if "weather" in user_input:
+        return random.choice([
+            "I cannot access real weather data because I work locally.",
+            "Today's weather is simulated because no API is connected.",
+            "I can only provide mock responses for weather questions."
+        ])
 
-    # Default fallback responses
-    fallback_responses = [
-        "That's interesting!",
+    # Food
+    if any(word in user_input for word in ["food", "pizza", "burger"]):
+        return random.choice([
+            "Pizza is always a good idea.",
+            "I think burgers are one of the most popular fast foods.",
+            "Food discussions make me hungry too."
+        ])
+
+    # Coding
+    if any(word in user_input for word in ["code", "coding", "programming"]):
+        return random.choice([
+            "Programming requires practice and problem solving.",
+            "Coding becomes easier with consistent learning.",
+            "Python is one of the best languages for beginners."
+        ])
+
+    # AI
+    if "ai" in user_input or "artificial intelligence" in user_input:
+        return random.choice([
+            "This app simulates AI behavior locally without real AI integration.",
+            "Artificial Intelligence usually relies on trained models.",
+            "This project intentionally avoids external AI APIs."
+        ])
+
+    # Joke
+    if "joke" in user_input:
+        return random.choice([
+            "Why do programmers prefer dark mode? Because light attracts bugs.",
+            "Why did the developer go broke? Because he used up all his cache.",
+            "Debugging: removing the needles from the haystack."
+        ])
+
+    # Goodbye
+    if any(word in user_input for word in ["bye", "goodbye"]):
+        return random.choice([
+            "Goodbye!",
+            "See you later.",
+            "Have a great day!"
+        ])
+
+    # Default responses
+    return random.choice([
+        "Interesting question.",
         "Can you tell me more?",
-        "I'm responding locally without any AI model.",
-        "This response is generated using simple Python logic.",
-        "Streamlit chat components make this very interactive."
-    ]
+        "This response is generated locally.",
+        "No external APIs are being used.",
+        "The application is simulating a chatbot using Python logic.",
+        "Session state keeps the conversation history visible.",
+        "This is a mock assistant response."
+    ])
 
-    return random.choice(fallback_responses)
 
 # -----------------------------
 # Chat Input
@@ -105,5 +167,3 @@ if user_prompt:
             "content": assistant_response
         }
     )
-
-
